@@ -1,0 +1,8 @@
+.venv_build/
+__pycache__/
+*.part
+RDB_Log_Tool.exe
+tag_names.tsv
+*.rdb
+*.rdb-wal
+*.rdb-shm

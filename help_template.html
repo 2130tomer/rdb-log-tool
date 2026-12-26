@@ -1,0 +1,420 @@
+<!doctype html>
+<html data-show="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDB Log Tool</title>
+<style>
+:root{--ink:#1d2330;--muted:#5f687a;--line:#dde1e8;--accent:#11704a;--soft:#eef6f1;--warn:#fff6dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.65 "Segoe UI",Arial,sans-serif}
+html[data-show=he] article[lang=en],html[data-show=en] article[lang=he]{display:none}
+article{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+nav{background:var(--soft);border-inline-end:1px solid var(--line);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+nav b{display:block;font-size:18px;margin-bottom:2px}
+nav small{color:var(--muted)}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:6px;font-size:15px}
+nav a:hover{background:#dcece3}
+nav button{font:inherit;font-size:14px;margin:12px 0;padding:5px 14px;border:1px solid var(--accent);border-radius:6px;background:#fff;color:var(--accent);cursor:pointer}
+main{padding:30px 44px 80px;max-width:1120px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+h2{font-size:23px;margin:52px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 6px}
+p{margin:8px 0;max-width:75ch}
+li{margin:5px 0;max-width:75ch}
+figure{margin:18px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 12px rgba(20,30,50,.10)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+ol.n{list-style:none;padding:0;counter-reset:n;columns:2;column-gap:36px}
+ol.n li{counter-increment:n;position:relative;padding-inline-start:36px;break-inside:avoid;margin:0 0 10px}
+ol.n li::before{content:counter(n);position:absolute;inset-inline-start:0;top:2px;width:24px;height:24px;border-radius:50%;background:#d62828;color:#fff;font-weight:700;font-size:14px;line-height:24px;text-align:center}
+table{border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:start;vertical-align:top}
+th{background:var(--soft)}
+.note{background:var(--warn);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+code,pre{font-family:Consolas,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate}
+code{background:#f2f4f7;border-radius:4px;padding:1px 5px}
+pre{background:#f2f4f7;border-radius:8px;padding:12px 16px;text-align:left;overflow:auto;line-height:1.5;tab-size:20}
+.scroll{overflow:auto}
+@media(max-width:860px){article{display:block}nav{position:static;height:auto}main{padding:20px}ol.n{columns:1}}
+@media print{nav{display:none}article{display:block}h2{break-after:avoid}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<article lang="he" dir="rtl">
+<nav>
+  <b>כלי לוגים RDB</b><small>גרסה <bdi dir="ltr">{{version}}</bdi><br>נוצר ע"י <bdi>2130tomer</bdi></small><br>
+  <button data-lang="en">English</button>
+  <a href="#he-start">התחלה מהירה</a>
+  <a href="#he-window">החלון הראשי</a>
+  <a href="#he-panel">הורדה מהפנל</a>
+  <a href="#he-dates">בחירת תאריכים</a>
+  <a href="#he-card">המרה מכרטיס SD או מתיקייה</a>
+  <a href="#he-results">טבלת התוצאות</a>
+  <a href="#he-files">הקבצים שנוצרים</a>
+  <a href="#he-trends">גרפים</a>
+  <a href="#he-settings">הגדרות ושמות תגים</a>
+  <a href="#he-trouble">פתרון תקלות</a>
+</nav>
+<main>
+<h1>כלי לוגים RDB</h1>
+<p>פנל WinCC Comfort או Advanced שומר את הלוגים שלו בקובצי <code>.rdb</code>, ש-Excel לא יודע לפתוח. התוכנה ממירה אותם לקובצי Excel ולדף גרפים, ויכולה גם להוריד אותם ישירות מהפנל דרך הרשת.</p>
+<p>התוכנה רק קוראת מהפנל. היא לא מוחקת ולא משנה בו שום דבר.</p>
+
+<h2 id="he-start">התחלה מהירה</h2>
+<h3>מהפנל, דרך הרשת</h3>
+<ol>
+  <li>בוחרים תיקיית ארכיון, המקום שבו יישמרו הקבצים.</li>
+  <li>כותבים מאיזה תאריך ועד איזה תאריך. שדות ריקים = כל הנתונים.</li>
+  <li>ממלאים כתובת IP, משתמש Web וסיסמה, ולוחצים "הורד מהפנל והמר".</li>
+  <li>בסיום לוחצים "גרפים", או לחיצה כפולה על שורה בטבלה כדי לפתוח אותה ב-Excel.</li>
+</ol>
+<h3>מכרטיס SD או מתיקייה</h3>
+<ol>
+  <li>מכניסים את הכרטיס למחשב ולוחצים "חפש כרטיס SD", או בוחרים תיקייה עם לוגים שכבר הועתקו.</li>
+  <li>לוחצים "המר".</li>
+</ol>
+
+<h2 id="he-window">החלון הראשי</h2>
+<figure><img src="{{img:main_he}}" alt="החלון הראשי עם מספרים"></figure>
+<ol class="n">
+  <li><b>תיקיית מקור:</b> התיקייה עם הלוגים, כשממירים מכרטיס או מתיקייה. בהורדה מהפנל אין צורך בה.</li>
+  <li><b>תיקיית ארכיון:</b> כאן נשמר הכול. לכל הרצה נפתחת תיקייה חדשה עם תאריך ושעה.</li>
+  <li><b>טווח תאריכים:</b> תקף גם להורדה מהפנל וגם להמרה.</li>
+  <li><b>פרטי הפנל:</b> כתובת, משתמש, סיסמה ותיקיית הלוגים בכרטיס.</li>
+  <li><b>הורד מהפנל והמר:</b> מוריד, בודק, ממיר ובונה גרפים בלחיצה אחת.</li>
+  <li><b>אפשרויות:</b> שמירת עותק של המקור, גרפים, טבלה גולמית ופתיחת התיקייה בסיום.</li>
+  <li><b>המר:</b> ממיר את תיקיית המקור. לא מתחבר לפנל.</li>
+  <li><b>תוצאות:</b> שורה לכל לוג. לחיצה כפולה פותחת ב-Excel.</li>
+  <li><b>גרפים:</b> פותח את דף הגרפים בדפדפן. לידו כפתורים לפתיחת הקבצים, ולבניית גרפים מתיקייה ישנה.</li>
+  <li><b>הודעות:</b> מה נעשה, איפה הקבצים, ומה השתבש.</li>
+  <li><b>שפה, הגדרות ועזרה:</b> אפשר לפתוח את העזרה גם עם המקש F1.</li>
+</ol>
+
+<h2 id="he-panel">הורדה מהפנל</h2>
+<h3>הכנה, פעם אחת</h3>
+<ol>
+  <li>בפרויקט ב-TIA Portal פותחים את Runtime settings של הפנל, עוברים ל-Services ומסמנים <b>HTML pages</b>. אחר כך טוענים לפנל.</li>
+  <li>בפנל עצמו פותחים Settings, נכנסים ל-WinCC Internet Settings, ללשונית Web Server, ומגדירים משתמש וסיסמה ב-User Administration.</li>
+  <li>המחשב שמריץ את התוכנה חייב להיות ברשת של הפנל.</li>
+</ol>
+<h3>הורדה</h3>
+<figure><img src="{{img:panel_he}}" alt="אזור ההורדה מהפנל"></figure>
+<ol class="n">
+  <li>ממלאים את כתובת ה-IP, את משתמש ה-Web ואת הסיסמה. הסיסמה לא נשמרת, השאר כן.</li>
+  <li><b>בדוק חיבור</b> מתחבר ומציג את התיקיות שבכרטיס, בלי להוריד.</li>
+  <li><b>הורד מהפנל והמר</b> מתחיל את ההורדה.</li>
+</ol>
+<p>אם הלוגים לא נמצאים בתיקייה הרגילה, משנים את "תיקיית הלוגים בכרטיס". לכרטיס SD הנתיב מתחיל ב-<code>/StorageCardSD</code>.</p>
+<h3>החיבור הראשון: אישור התעודה</h3>
+<p>בחיבור הראשון לכל פנל התוכנה מציגה את טביעת האצבע של התעודה שלו. פותחים בדפדפן את כתובת הפנל, לוחצים על Not secure ואז על Certificate, ומשווים את ה-SHA-256. אם הם זהים, מאשרים. התוכנה זוכרת את התעודה ובודקת אותה בכל חיבור.</p>
+<figure><img src="{{img:cert_he}}" alt="חלון אישור התעודה"></figure>
+
+<h2 id="he-dates">בחירת תאריכים</h2>
+<figure><img src="{{img:calendar_he}}" alt="לוח השנה"><figcaption>לוח השנה נפתח בלחיצה על הכפתור שליד התאריך.</figcaption></figure>
+<ul>
+  <li>אפשר לכתוב <code>5/5</code> או <code>5/5/2026</code>, או לבחור בלוח השנה. היום קודם לחודש.</li>
+  <li>שני הימים כלולים: מ-5/5 עד 8/5 הם ארבעה ימים מלאים.</li>
+  <li>בלי שנה, התוכנה לוקחת את התאריך האחרון שכבר עבר, ומציגה את השנה שבחרה.</li>
+  <li>אפשר למלא רק שדה אחד. "כל התאריכים" מנקה את שניהם.</li>
+  <li>הטווח לא נשמר לפעם הבאה, כדי שלא יסתיר נתונים בטעות.</li>
+</ul>
+<h3>מה יורד מהפנל כשיש טווח</h3>
+<p>הפנל נותן רק קבצים שלמים. כשלוג מחולק לכמה קבצים, התוכנה בודקת ממתי כל קובץ ומורידה רק את אלה שנוגעים בטווח. לכן בתיקיית <code>rdb</code> יהיו גם ימים סמוכים, אבל ב-Excel ובגרפים יופיעו רק הימים שנבחרו. לוג שנשמר בקובץ אחד יורד תמיד במלואו.</p>
+
+<h2 id="he-card">המרה מכרטיס SD או מתיקייה</h2>
+<ol>
+  <li>מעתיקים מהכרטיס את כל תיקיות הלוגים, או מכניסים את הכרטיס למחשב.</li>
+  <li>בוחרים את התיקייה שמכילה את כל תיקיות הלוגים. התוכנה מחפשת גם בתוך התיקיות הפנימיות.</li>
+  <li>לוחצים "המר".</li>
+</ol>
+<div class="note"><b>חשוב:</b> ליד כל קובץ <code>.rdb</code> יש בדרך כלל קובץ <code>.rdb-wal</code>. הרשומות האחרונות נמצאות בו, ולכן מעתיקים את שניהם.</div>
+<p>אפשר גם לגרור תיקייה על קובץ התוכנה. היא נפתחת ומתחילה להמיר מיד.</p>
+
+<h2 id="he-results">טבלת התוצאות</h2>
+<figure><img src="{{img:results_he}}" alt="טבלת התוצאות"></figure>
+<p>שורה צהובה פירושה שכדאי לשים לב, ושורה אדומה פירושה שהקובץ לא הומר.</p>
+<table>
+<tr><th>הערה</th><th>מה זה אומר</th></tr>
+<tr><td>עצירות</td><td>כמה פעמים ה-Runtime בפנל נעצר בתקופה הזו, למשל בזמן טעינה.</td></tr>
+<tr><td>קטעים</td><td>הלוג מחולק לכמה קבצים. התוכנה איחדה אותם לטבלה אחת.</td></tr>
+<tr><td>בלי שם</td><td>תגים שאינם בקובץ השמות. העמודה שלהם נקראת בשם התג.</td></tr>
+<tr><td>מלא - הישן נמחק</td><td>הלוג הגיע למספר הרשומות המרבי, והפנל כבר מוחק רשומות ישנות. באזור ההודעות מופיע עד מתי כדאי להעתיק שוב.</td></tr>
+<tr><td>אין קובץ rdb-wal</td><td>ייתכן שהרשומות האחרונות חסרות. מעתיקים שוב, עם קובצי ה-wal.</td></tr>
+<tr><td>בלוג יש נתונים רק מ- / רק עד</td><td>הלוג לא מכסה את כל הטווח שנבחר.</td></tr>
+<tr><td>אין רשומות בטווח</td><td>אין בלוג הזה נתונים בתאריכים שנבחרו.</td></tr>
+</table>
+
+<h2 id="he-files">הקבצים שנוצרים</h2>
+<pre>C:\RDB_Logs\
+  2026-05-09_1000_2026-05-05_to_2026-05-08\
+    rdb\                         קובצי המקור
+    csv\
+      Log_Process__wide.csv      לוג נתונים
+      Alarm_log_1__alarms.csv    לוג תקלות
+      Log_Process__info.txt      פרטים
+      graphs.html                גרפים</pre>
+<ul>
+  <li><b><code>rdb</code></b>: עותק של קובצי המקור. אפשר להמיר אותם שוב בעתיד.</li>
+  <li><b><code>__wide.csv</code></b>: שורה לכל רגע רישום ועמודה לכל תג. העמודה האחרונה, "אירוע", מסמנת עצירות Runtime.</li>
+  <li><b><code>__alarms.csv</code></b>: לוג התקלות עם זמן, מספר, מצב וטקסט.</li>
+  <li><b><code>__info.txt</code></b>: טווח הזמן, רשימת התגים, פערים ברישום ואזהרות.</li>
+  <li><b><code>graphs.html</code></b>: דף הגרפים. אפשר לשלוח אותו לכל אחד, והוא נפתח בלי אינטרנט ובלי התוכנה.</li>
+</ul>
+<h3>כך נראה קובץ נתונים ב-Excel</h3>
+<div class="scroll"><table>
+<tr><th>זמן</th><th>טמפרטורה 1 (&lrm;°C)</th><th>לחץ 1 (bar)</th><th>מפלס 1 (%)</th><th>אירוע</th></tr>
+<tr><td><bdi dir="ltr">2026-05-05 08:00:00</bdi></td><td>39.6</td><td>2.97</td><td>66.7</td><td></td></tr>
+<tr><td><bdi dir="ltr">2026-05-05 08:01:00</bdi></td><td>39.9</td><td>2.98</td><td>66.4</td><td></td></tr>
+<tr><td><bdi dir="ltr">2026-05-05 08:02:00</bdi></td><td></td><td></td><td></td><td>Runtime נעצר</td></tr>
+</table></div>
+
+<h2 id="he-trends">גרפים</h2>
+<figure><img src="{{img:trend_he}}" alt="דף הגרפים עם מספרים"></figure>
+<ol class="n">
+  <li><b>רשימת התגים:</b> לחיצה מוסיפה תג לגרף או מסירה אותו. אפשר לחפש לפי שם.</li>
+  <li><b>טווח מהיר:</b> שעה, 8 שעות, יום, שבוע או הכל.</li>
+  <li><b>תנועה בזמן:</b> חלון או חצי חלון אחורה וקדימה, קפיצה לסוף, התקרבות והתרחקות.</li>
+  <li><b>זמן מדויק:</b> כותבים התחלה וסוף.</li>
+  <li><b>ייצוא:</b> תמונה, או CSV של מה שמוצג.</li>
+  <li><b>הגרף:</b> הסמן מציג את הערכים. לכל יחידה יש ציר משלה.</li>
+  <li><b>מפת הזמן:</b> כל התקופה. גוררים עליה כדי לבחור טווח.</li>
+  <li><b>ערכים ותקלות:</b> ערך בסמן, מינימום, מקסימום וממוצע, ובלשונית השנייה התקלות.</li>
+  <li><b>תצוגות שמורות:</b> שומרים קבוצת תגים בשם וחוזרים אליה בלחיצה.</li>
+</ol>
+<table>
+<tr><th>פעולה</th><th>איך</th></tr>
+<tr><td>התקרבות</td><td>גוררים על הגרף, או גלגלת העכבר</td></tr>
+<tr><td>הזזה בזמן</td><td>Shift וגרירה, או החצים במקלדת</td></tr>
+<tr><td>הצגת הכל</td><td>לחיצה כפולה על הגרף</td></tr>
+<tr><td>הסתרת קו</td><td>העין שבשורת התג בטבלה</td></tr>
+</table>
+<h3>תקלות על הגרף</h3>
+<p>בלשונית "תקלות בטווח" מופיעות התקלות של הזמן המוצג. לחיצה על שורה מסמנת את הרגע בגרף בקו כתום. קו אדום מקווקו מסמן עצירת Runtime.</p>
+<figure><img src="{{img:alarms_he}}" alt="לשונית התקלות"></figure>
+<p>לגרפים מהמרה ישנה: לוחצים "גרפים מתיקייה קיימת" ובוחרים את תיקיית הארכיון שלה.</p>
+
+<h2 id="he-settings">הגדרות ושמות תגים</h2>
+<figure><img src="{{img:settings_he}}" alt="חלון ההגדרות"></figure>
+<ul>
+  <li><b>קובץ שמות תגים:</b> נותן לעמודות שמות קריאים. אם מניחים קובץ בשם <code>tag_names.tsv</code> ליד התוכנה, היא מוצאת אותו לבד.</li>
+  <li><b>כותרות העמודות:</b> השם מהקובץ, או שם התג.</li>
+  <li><b>מספר רשומות מרבי:</b> כפי שהוגדר ללוג ב-TIA. משמש רק לחישוב המילוי ולאזהרה. 0 מבטל אותה.</li>
+</ul>
+<h3>מבנה קובץ השמות</h3>
+<p>קובץ טקסט ב-UTF-8. שורה ראשונה של כותרות, ואחריה שורה לכל תג: שם התג, Tab, והשם שיוצג. יחידה בסוגריים בסוף השם קובעת את הציר בגרף.</p>
+<pre>tag	name
+Temperature_1	טמפרטורה 1 (&lrm;°C)
+Pressure_1	לחץ 1 (bar)
+Motor_1_Run	מנוע 1 - פועל</pre>
+
+<h2 id="he-trouble">פתרון תקלות</h2>
+<table>
+<tr><th>מה קורה</th><th>מה לבדוק</th></tr>
+<tr><td>שגיאה בחיבור לפנל</td><td>המחשב ברשת של הפנל? הכתובת נכונה? HTML pages מסומן ב-TIA ונטען לפנל? נסו לפתוח את כתובת הפנל בדפדפן.</td></tr>
+<tr><td>הפנל לא קיבל את שם המשתמש או הסיסמה</td><td>זה המשתמש שהוגדר בפנל, ב-WinCC Internet Settings. הוא לא המשתמש של ה-Runtime.</td></tr>
+<tr><td>הפנל הציג תעודה שונה</td><td>קורה אחרי החלפת פנל או חידוש תעודה. אם זו הסיבה, מוחקים את הקובץ שמופיע בהודעה ומתחברים שוב. אם לא, בודקים שזה באמת הפנל הנכון.</td></tr>
+<tr><td>אין נתונים בטווח התאריכים</td><td>בדקו את השנה. ייתכן שהפנל כבר מחק את הרשומות הישנות.</td></tr>
+<tr><td>העותק לא תקין</td><td>הפנל כתב ללוג בזמן ההעתקה. התוכנה מנסה שלוש פעמים. אם זה חוזר, מריצים שוב.</td></tr>
+<tr><td>לא נמצאו קובצי rdb</td><td>בחרו את התיקייה שמעל תיקיות הלוגים. ודאו שהלוגים בפנל מוגדרים בפורמט RDB.</td></tr>
+<tr><td>השעות לא תואמות</td><td>הזמנים הם לפי שעון הפנל. בדקו את השעה בפנל.</td></tr>
+</table>
+</main>
+</article>
+
+<article lang="en" dir="ltr">
+<nav>
+  <b>RDB Log Tool</b><small>Version {{version}}<br>Created by 2130tomer</small><br>
+  <button data-lang="he">עברית</button>
+  <a href="#en-start">Quick start</a>
+  <a href="#en-window">The main window</a>
+  <a href="#en-panel">Download from the panel</a>
+  <a href="#en-dates">Choosing dates</a>
+  <a href="#en-card">Convert from an SD card or folder</a>
+  <a href="#en-results">The results table</a>
+  <a href="#en-files">The files it makes</a>
+  <a href="#en-trends">Trends</a>
+  <a href="#en-settings">Settings and tag names</a>
+  <a href="#en-trouble">Troubleshooting</a>
+</nav>
+<main>
+<h1>RDB Log Tool</h1>
+<p>A WinCC Comfort or Advanced panel keeps its logs in <code>.rdb</code> files, which Excel cannot open. This tool converts them to Excel files and a trend page, and can also download them straight from the panel over the network.</p>
+<p>The tool only reads from the panel. It deletes nothing and changes nothing on it.</p>
+
+<h2 id="en-start">Quick start</h2>
+<h3>From the panel, over the network</h3>
+<ol>
+  <li>Pick an archive folder, the place where the files will be kept.</li>
+  <li>Write the first and last date you need. Empty fields = all data.</li>
+  <li>Fill in the IP address, web user and password, and press "Download from panel and convert".</li>
+  <li>When it is done press "Trends", or double-click a row in the table to open it in Excel.</li>
+</ol>
+<h3>From an SD card or a folder</h3>
+<ol>
+  <li>Put the card into the PC and press "Find SD card", or pick a folder with logs you copied earlier.</li>
+  <li>Press "Convert".</li>
+</ol>
+
+<h2 id="en-window">The main window</h2>
+<figure><img src="{{img:main_en}}" alt="The main window with numbers"></figure>
+<ol class="n">
+  <li><b>Source folder:</b> the folder with the logs, when converting from a card or folder. Not needed for a panel download.</li>
+  <li><b>Archive folder:</b> everything is kept here. Every run gets a new folder named by date and time.</li>
+  <li><b>Dates:</b> apply to both the panel download and Convert.</li>
+  <li><b>Panel details:</b> address, user, password and the log folder on the card.</li>
+  <li><b>Download from panel and convert:</b> downloads, checks, converts and builds the trends in one go.</li>
+  <li><b>Options:</b> keep a copy of the originals, trends, raw table, open the folder when done.</li>
+  <li><b>Convert:</b> converts the source folder. Does not connect to the panel.</li>
+  <li><b>Results:</b> one row per log. Double-click opens Excel.</li>
+  <li><b>Trends:</b> opens the trend page in the browser. Next to it: open the files, or build trends from an older folder.</li>
+  <li><b>Messages:</b> what was done, where the files are, and what went wrong.</li>
+  <li><b>Language, Settings and Help:</b> the F1 key opens the help too.</li>
+</ol>
+
+<h2 id="en-panel">Download from the panel</h2>
+<h3>Preparation, once</h3>
+<ol>
+  <li>In the TIA Portal project open the panel's Runtime settings, go to Services and tick <b>HTML pages</b>. Then download to the panel.</li>
+  <li>On the panel open Settings, then WinCC Internet Settings, tab Web Server, and define a user and password under User Administration.</li>
+  <li>The PC running the tool must be on the panel's network.</li>
+</ol>
+<h3>Download</h3>
+<figure><img src="{{img:panel_en}}" alt="The panel download area"></figure>
+<ol class="n">
+  <li>Fill in the IP address, web user and password. The password is not saved, the rest is.</li>
+  <li><b>Test connection</b> logs in and lists the folders on the card, without downloading.</li>
+  <li><b>Download from panel and convert</b> starts the download.</li>
+</ol>
+<p>If the logs are not in the usual folder, change "Log folder on the card". For an SD card the path starts with <code>/StorageCardSD</code>.</p>
+<h3>First connection: confirm the certificate</h3>
+<p>On the first connection to each panel the tool shows the fingerprint of its certificate. Open the panel's address in a browser, click Not secure and then Certificate, and compare the SHA-256. If they are the same, confirm. The tool remembers the certificate and checks it on every connection.</p>
+<figure><img src="{{img:cert_en}}" alt="The certificate window"></figure>
+
+<h2 id="en-dates">Choosing dates</h2>
+<figure><img src="{{img:calendar_en}}" alt="The calendar"><figcaption>The calendar opens from the button next to the date.</figcaption></figure>
+<ul>
+  <li>Write <code>5/5</code> or <code>5/5/2026</code>, or pick a day in the calendar. The day comes before the month.</li>
+  <li>Both days are included: 5/5 to 8/5 is four full days.</li>
+  <li>Without a year the tool takes the last such date that has passed, and shows the year it chose.</li>
+  <li>You can fill in only one field. "All dates" clears both.</li>
+  <li>The dates are not remembered for the next run, so an old range cannot hide data.</li>
+</ul>
+<h3>What is downloaded when dates are set</h3>
+<p>The panel serves whole files only. When a log is split into several files, the tool checks the dates of each one and downloads only those that touch your range. The <code>rdb</code> folder therefore also holds neighbouring days, but Excel and the trends show only the days you chose. A log kept in a single file is always downloaded whole.</p>
+
+<h2 id="en-card">Convert from an SD card or folder</h2>
+<ol>
+  <li>Copy all log folders from the card, or put the card into the PC.</li>
+  <li>Pick the folder that holds all the log folders. The tool searches the inner folders too.</li>
+  <li>Press "Convert".</li>
+</ol>
+<div class="note"><b>Important:</b> next to an <code>.rdb</code> file there is usually an <code>.rdb-wal</code> file. The newest records are in it, so copy both.</div>
+<p>You can also drag a folder onto the program file. It opens and starts converting at once.</p>
+
+<h2 id="en-results">The results table</h2>
+<figure><img src="{{img:results_en}}" alt="The results table"></figure>
+<p>A yellow row needs your attention. A red row means the file was not converted.</p>
+<table>
+<tr><th>Note</th><th>What it means</th></tr>
+<tr><td>stops</td><td>How many times the panel's Runtime stopped in this period, for example during a download.</td></tr>
+<tr><td>segments</td><td>The log is split into several files. The tool merged them into one table.</td></tr>
+<tr><td>unnamed</td><td>Tags that are not in the names file. Their column carries the tag name.</td></tr>
+<tr><td>full - oldest overwritten</td><td>The log reached its record limit and the panel is deleting old records. The messages say by when to copy again.</td></tr>
+<tr><td>no rdb-wal file</td><td>The newest records may be missing. Copy again, with the wal files.</td></tr>
+<tr><td>log has data only from / only up to</td><td>The log does not cover the whole range you chose.</td></tr>
+<tr><td>no records in the dates</td><td>This log has no data on the dates you chose.</td></tr>
+</table>
+
+<h2 id="en-files">The files it makes</h2>
+<pre>C:\RDB_Logs\
+  2026-05-09_1000_2026-05-05_to_2026-05-08\
+    rdb\                         original files
+    csv\
+      Log_Process__wide.csv      data log
+      Alarm_log_1__alarms.csv    alarm log
+      Log_Process__info.txt      details
+      graphs.html                trends</pre>
+<ul>
+  <li><b><code>rdb</code></b>: a copy of the original files. You can convert them again later.</li>
+  <li><b><code>__wide.csv</code></b>: one row per logging moment and one column per tag. The last column, "Event", marks Runtime stops.</li>
+  <li><b><code>__alarms.csv</code></b>: the alarm log with time, number, state and text.</li>
+  <li><b><code>__info.txt</code></b>: time range, list of tags, gaps in the logging and warnings.</li>
+  <li><b><code>graphs.html</code></b>: the trend page. You can send it to anyone; it opens without internet and without the tool.</li>
+</ul>
+<h3>A data file in Excel looks like this</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>Temperature 1 (°C)</th><th>Pressure 1 (bar)</th><th>Level 1 (%)</th><th>Event</th></tr>
+<tr><td>2026-05-05 08:00:00</td><td>39.6</td><td>2.97</td><td>66.7</td><td></td></tr>
+<tr><td>2026-05-05 08:01:00</td><td>39.9</td><td>2.98</td><td>66.4</td><td></td></tr>
+<tr><td>2026-05-05 08:02:00</td><td></td><td></td><td></td><td>Runtime stopped</td></tr>
+</table></div>
+
+<h2 id="en-trends">Trends</h2>
+<figure><img src="{{img:trend_en}}" alt="The trend page with numbers"></figure>
+<ol class="n">
+  <li><b>Tag list:</b> a click adds a tag to the chart or removes it. You can search by name.</li>
+  <li><b>Quick range:</b> hour, 8 hours, day, week or all.</li>
+  <li><b>Move in time:</b> one window or half a window back and forward, jump to the end, zoom in and out.</li>
+  <li><b>Exact time:</b> write the start and the end.</li>
+  <li><b>Export:</b> an image, or a CSV of what is shown.</li>
+  <li><b>The chart:</b> the cursor shows the values. Every unit has its own axis.</li>
+  <li><b>Overview:</b> the whole period. Drag on it to pick a range.</li>
+  <li><b>Values and alarms:</b> value at the cursor, minimum, maximum and average; the second tab lists the alarms.</li>
+  <li><b>Saved views:</b> save a set of tags under a name and return to it with a click.</li>
+</ol>
+<table>
+<tr><th>To do this</th><th>Do this</th></tr>
+<tr><td>Zoom in</td><td>Drag on the chart, or use the mouse wheel</td></tr>
+<tr><td>Move in time</td><td>Shift and drag, or the arrow keys</td></tr>
+<tr><td>Show everything</td><td>Double-click the chart</td></tr>
+<tr><td>Hide a line</td><td>The eye in the tag's row in the table</td></tr>
+</table>
+<h3>Alarms on the chart</h3>
+<p>The "Alarms in range" tab lists the alarms of the time shown. Clicking a row marks that moment on the chart with an orange line. A dashed red line marks a Runtime stop.</p>
+<figure><img src="{{img:alarms_en}}" alt="The alarms tab"></figure>
+<p>For trends from an older conversion press "Trends from a folder" and pick its archive folder.</p>
+
+<h2 id="en-settings">Settings and tag names</h2>
+<figure><img src="{{img:settings_en}}" alt="The settings window"></figure>
+<ul>
+  <li><b>Tag names file:</b> gives the columns readable names. A file called <code>tag_names.tsv</code> next to the program is found automatically.</li>
+  <li><b>Column titles:</b> the name from the file, or the tag name.</li>
+  <li><b>Max records:</b> as set for the log in TIA. Used only for the fill percentage and its warning. 0 turns the warning off.</li>
+</ul>
+<h3>The names file</h3>
+<p>A UTF-8 text file. The first line holds titles, then one line per tag: the tag, a Tab, and the name to show. A unit in brackets at the end of the name sets the axis in the trends.</p>
+<pre>tag	name
+Temperature_1	Temperature 1 (°C)
+Pressure_1	Pressure 1 (bar)
+Motor_1_Run	Motor 1 - running</pre>
+
+<h2 id="en-trouble">Troubleshooting</h2>
+<table>
+<tr><th>What happens</th><th>What to check</th></tr>
+<tr><td>Panel connection error</td><td>Is the PC on the panel's network? Is the address right? Is HTML pages ticked in TIA and downloaded to the panel? Try opening the panel's address in a browser.</td></tr>
+<tr><td>The panel did not accept the user name or password</td><td>This is the user defined on the panel in WinCC Internet Settings, not the Runtime user.</td></tr>
+<tr><td>The panel presented a different certificate</td><td>Happens after a panel is replaced or its certificate is renewed. If that is the reason, delete the file named in the message and connect again. If not, make sure this is really the right panel.</td></tr>
+<tr><td>No data in the chosen dates</td><td>Check the year. The panel may already have deleted the old records.</td></tr>
+<tr><td>Copy still inconsistent</td><td>The panel was writing to the log during the copy. The tool tries three times. If it happens again, run it once more.</td></tr>
+<tr><td>No rdb files found</td><td>Pick the folder above the log folders. Make sure the logs on the panel are set to the RDB format.</td></tr>
+<tr><td>The times look wrong</td><td>Times follow the panel's clock. Check the time on the panel.</td></tr>
+</table>
+</main>
+</article>
+
+<script>
+const root=document.documentElement;
+function show(l){root.dataset.show=l;root.lang=l;root.dir=l==="he"?"rtl":"ltr"}
+show(root.dataset.show);
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
+  const from=root.dataset.show,to=b.dataset.lang;
+  const at=[...document.querySelectorAll("article[lang="+from+"] h2")].filter(h=>h.getBoundingClientRect().top<120).pop();
+  show(to);
+  const h=at&&document.getElementById(at.id.replace(from,to));
+  h?h.scrollIntoView({behavior:"instant"}):scrollTo(0,0)});
+</script>
+</body>
+</html>
