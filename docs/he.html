@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הורדת לוגים מפנל WinCC והמרת RDB ל-CSV | RDB Log Tool</title>
+<meta name="description" content="תוכנה חינמית להורדת לוגים מפנל WinCC של Siemens דרך הרשת או מכרטיס SD, להמרת קובצי rdb ל-CSV לאקסל ולהצגת גרפים.">
+<link rel="canonical" href="https://2130tomer.github.io/rdb-log-tool/he.html">
+<link rel="alternate" hreflang="he" href="https://2130tomer.github.io/rdb-log-tool/he.html">
+<link rel="alternate" hreflang="en" href="https://2130tomer.github.io/rdb-log-tool/">
+<meta property="og:title" content="הורדת לוגים מפנל WinCC והמרת RDB ל-CSV | RDB Log Tool">
+<meta property="og:description" content="תוכנה חינמית להורדת לוגים מפנל WinCC של Siemens דרך הרשת או מכרטיס SD, להמרת קובצי rdb ל-CSV לאקסל ולהצגת גרפים.">
+<meta property="og:image" content="https://2130tomer.github.io/rdb-log-tool/img/trends-he.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><div><a href="he.html"><bdi>RDB Log Tool</bdi></a><a href="./" lang="en">English</a><a href="https://github.com/2130tomer/rdb-log-tool">GitHub</a></div></header>
+<main>
+<h1>הורדת לוגים מפנל WinCC והמרת RDB ל-CSV</h1>
+<p>פנלי HMI של Siemens מסדרות Comfort ו-Advanced שומרים את הלוגים בקובצי <code>rdb</code>, ואקסל לא יודע לפתוח אותם. <bdi>RDB Log Tool</bdi> היא תוכנה חינמית ל-Windows שמורידה את הלוגים מהפנל דרך הרשת או קוראת אותם מכרטיס ה-SD, ממירה אותם ל-CSV ובונה עמוד גרפים. הממשק והעזרה בעברית ובאנגלית.</p>
+<p><a class="btn" href="https://github.com/2130tomer/rdb-log-tool/releases/latest/download/RDB_Log_Tool.exe">הורדה ל-Windows</a></p>
+<p>קובץ אחד של <bdi>14 MB</bdi>, בלי התקנה. התוכנה נפתחת באנגלית, והכפתור <b>עברית</b> למעלה מחליף שפה.</p>
+<p><img src="img/window-he.png" width="1060" height="880" alt="חלון התוכנה בעברית: בחירת תאריכים, כתובת הפנל וטבלת הלוגים שהומרו"></p>
+<h2>איך מורידים לוגים מהפנל דרך הרשת</h2>
+<p>לפנל יש שרת אינטרנט מובנה שמגיע גם לכרטיס ה-SD, כך שלא צריך לפתוח את הארון או לעצור את ה-Runtime. מגדירים פעם אחת:</p>
+<ol>
+<li>ב-TIA Portal, בפנל: <bdi>Runtime settings</bdi>, אחר כך <bdi>Services</bdi>. מסמנים <bdi>HTML pages</bdi> ומורידים את הפרויקט לפנל.</li>
+<li>בפנל עצמו: <bdi>Settings</bdi>, אחר כך <bdi>WinCC Internet Settings</bdi>, לשונית <bdi>Web Server</bdi>. מוסיפים משתמש תחת <bdi>User Administration</bdi>.</li>
+</ol>
+<p>אחרי זה, בתוכנה:</p>
+<ol>
+<li>ממלאים את כתובת ה-IP של הפנל, את המשתמש ואת הסיסמה.</li>
+<li>בוחרים מתאריך ועד תאריך, או משאירים ריק כדי להוריד הכול.</li>
+<li>לוחצים על כפתור ההורדה וההמרה.</li>
+</ol>
+<p>כשהלוג מחולק למקטעים, יורדים רק המקטעים של הימים שבחרתם. התוכנה רק קוראת: היא לא מוחקת ולא משנה דבר בפנל.</p>
+<h2>איך פותחים קובץ rdb באקסל</h2>
+<p>קובץ <code>rdb</code> של WinCC הוא מסד נתונים מסוג SQLite. התוכנה ממירה אותו לקובץ CSV שנפתח באקסל, עם שורה לכל זמן רישום ועמודה לכל תג. גם לוג ההתראות מומר.</p>
+<p>אם מעתיקים מהכרטיס ידנית, צריך להעתיק גם את קובצי <code>rdb-wal</code>. הרישומים האחרונים נמצאים בהם.</p>
+<p>רוצים לפתוח את הקובץ לבד? <a href="open-siemens-rdb-file.html" hreflang="en">במדריך באנגלית</a> מוסבר מבנה הטבלה ואיך ממירים את הזמן לתאריך.</p>
+<h2>גרפים מהלוגים של הפנל</h2>
+<p>כל המרה בונה עמוד גרפים אחד שנפתח בכל דפדפן, גם בלי אינטרנט. אפשר להתקרב לשעה מסוימת, להשוות תגים מלוגים שונים, לראות מינימום, מקסימום וממוצע, ולסמן על הגרף את רגע ההתראה.</p>
+<p><img src="img/trends-he.png" width="1280" height="760" loading="lazy" alt="עמוד גרפים בעברית עם טמפרטורות, מהירות מנוע והספק"></p>
+<h2>לפני שמורידים</h2>
+<ul>
+<li>התוכנה נבדקה על <bdi>TP1500 Comfort</bdi>. פנלים אחרים מסדרות Comfort ו-Advanced ששומרים ל-RDB אמורים לעבוד, אבל לא נבדקו. פנלי Unified לא נתמכים.</li>
+<li>נדרש Windows 10 או 11 של 64 ביט.</li>
+<li>לתוכנה אין חתימה דיגיטלית, ולכן Windows עשוי להציג אזהרה בהפעלה הראשונה.</li>
+<li>הסיסמה של הפנל לא נשמרת.</li>
+</ul>
+<p>משהו לא עובד? <a href="https://github.com/2130tomer/rdb-log-tool/issues">כתבו ב-GitHub</a> את דגם הפנל ואת ההודעה שקיבלתם.</p>
+</main>
+<footer>נוצר ע"י <a href="https://github.com/2130tomer"><bdi>2130tomer</bdi></a>. פרויקט עצמאי, ללא קשר ל-Siemens. השמות SIMATIC, WinCC ו-TIA Portal הם סימנים מסחריים של Siemens AG.</footer>
+</body>
+</html>

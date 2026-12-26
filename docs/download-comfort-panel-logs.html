@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download logs from a WinCC Comfort Panel over the network</title>
+<meta name="description" content="How to copy the logs of a SIMATIC Comfort Panel through its built-in web server, without removing the SD card.">
+<link rel="canonical" href="https://2130tomer.github.io/rdb-log-tool/download-comfort-panel-logs.html">
+<meta property="og:title" content="Download logs from a WinCC Comfort Panel over the network">
+<meta property="og:description" content="How to copy the logs of a SIMATIC Comfort Panel through its built-in web server, without removing the SD card.">
+<meta property="og:image" content="https://2130tomer.github.io/rdb-log-tool/img/trends.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><div><a href="./">RDB Log Tool</a><a href="help.html">Help</a><a href="https://github.com/2130tomer/rdb-log-tool">GitHub</a></div></header>
+<main>
+<h1>Download logs from a WinCC Comfort Panel over the network</h1>
+<p>A Comfort Panel has a built-in web server with a file browser, and it can reach the SD card. You can fetch the logs from a PC on the same network, without opening the cabinet or stopping the Runtime.</p>
+<h2>Switch it on, once</h2>
+<ol>
+<li>In TIA Portal open the panel's <b>Runtime settings</b>, go to <b>Services</b>, and tick <b>HTML pages</b>. Download to the panel.</li>
+<li>On the panel open <b>Settings</b>, <b>WinCC Internet Settings</b>, tab <b>Web Server</b>, and add a user under <b>User Administration</b>.</li>
+</ol>
+<h2>With a browser</h2>
+<ol>
+<li>Open <code>https://</code> followed by the panel's IP address. The login works only over HTTPS. The certificate is self-signed, so the browser shows a warning.</li>
+<li>Log in and open the file browser.</li>
+<li>Go to the storage card and the folder that holds your logs, for example <code>/StorageCardSD/Logs</code>.</li>
+<li>Download each <code>.rdb</code> file together with its <code>.rdb-wal</code>.</li>
+</ol>
+<p>Take care on that page: it also has buttons that delete files. And because the panel keeps writing while you copy, a file can be caught halfway and turn out damaged.</p>
+<h2>With RDB Log Tool</h2>
+<p><a href="./">RDB Log Tool</a> does the same in one click. It downloads every log, checks each copy and repeats a damaged one, then converts everything to CSV and trends. You can limit it to certain days. It never deletes or changes anything on the panel.</p>
+<p><a class="btn" href="https://github.com/2130tomer/rdb-log-tool/releases/latest/download/RDB_Log_Tool.exe">Download for Windows</a></p>
+<p><img src="img/window.png" width="1060" height="880" loading="lazy" alt="RDB Log Tool with the panel address, dates and a table of converted logs"></p>
+<h2>If it does not connect</h2>
+<ul>
+<li>The PC must be on the panel's network. Try the panel's address in a browser first.</li>
+<li>Use the web user defined on the panel, not a Runtime user from the project.</li>
+<li>Check that HTML pages is ticked and the project was downloaded after that.</li>
+</ul>
+<p>Next: <a href="open-siemens-rdb-file.html">how to open the .rdb files yourself</a>.</p>
+</main>
+<footer>Created by <a href="https://github.com/2130tomer">2130tomer</a>. An independent project, not affiliated with or endorsed by Siemens. SIMATIC, WinCC and TIA Portal are trademarks of Siemens AG.</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to open a Siemens .rdb data log file (WinCC HMI)</title>
+<meta name="description" content="A Siemens HMI .rdb log is an SQLite database. How to open it, read the tags and convert the time stamps, by hand or with a free tool.">
+<link rel="canonical" href="https://2130tomer.github.io/rdb-log-tool/open-siemens-rdb-file.html">
+<meta property="og:title" content="How to open a Siemens .rdb data log file (WinCC HMI)">
+<meta property="og:description" content="A Siemens HMI .rdb log is an SQLite database. How to open it, read the tags and convert the time stamps, by hand or with a free tool.">
+<meta property="og:image" content="https://2130tomer.github.io/rdb-log-tool/img/trends.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><div><a href="./">RDB Log Tool</a><a href="help.html">Help</a><a href="https://github.com/2130tomer/rdb-log-tool">GitHub</a></div></header>
+<main>
+<h1>How to open a Siemens .rdb data log file</h1>
+<p>An <code>.rdb</code> log from a WinCC Comfort or Advanced panel is an SQLite 3 database. Any SQLite program can open it. The two things that trip people up are the time stamps, which look like meaningless numbers, and the newest records, which are in a second file.</p>
+<p>It has nothing to do with Redis, which also uses the <code>.rdb</code> extension.</p>
+<h2>The quick way</h2>
+<p><a href="./">RDB Log Tool</a> is a free Windows program that converts a whole folder of logs to CSV for Excel, one column per tag, and builds a trend page.</p>
+<p><a class="btn" href="https://github.com/2130tomer/rdb-log-tool/releases/latest/download/RDB_Log_Tool.exe">Download for Windows</a></p>
+<h2>By hand, with an SQLite browser</h2>
+<ol>
+<li>Copy the <code>.rdb</code> file <b>and the <code>.rdb-wal</code> file next to it</b> to your PC. The panel writes new records to the <code>-wal</code> file first, so without it the last stretch is missing.</li>
+<li>Open the copy in a program such as DB Browser for SQLite.</li>
+<li>Look at the table <code>logdata</code>.</li>
+</ol>
+<h2>What is in the table</h2>
+<div class="scroll"><table>
+<tr><th>Column</th><th>Meaning in a data log</th></tr>
+<tr><td><code>VarName</code></td><td>Name of the logging tag</td></tr>
+<tr><td><code>VarValue</code></td><td>The value</td></tr>
+<tr><td><code>Time_ms</code></td><td>Time stamp, see below</td></tr>
+<tr><td><code>Validity</code></td><td>1 = good value</td></tr>
+<tr><td><code>TimeString</code></td><td>Empty in the files we checked</td></tr>
+</table></div>
+<p>A row whose <code>VarName</code> is <code>$RT_OFF$</code> marks the moment the panel's Runtime stopped. It is not a tag.</p>
+<h2>Converting Time_ms to a date</h2>
+<p><code>Time_ms</code> is the number of days since 30 December 1899, multiplied by 1,000,000. The time is the panel's local time.</p>
+<p>In Excel, divide by a million and format the cell as a date and time:</p>
+<pre>=A2/1000000</pre>
+<p>In SQL:</p>
+<pre>SELECT datetime(Time_ms / 1000000.0 + 2415018.5) AS time,
+       VarName, VarValue
+FROM logdata
+WHERE Validity = 1
+ORDER BY Time_ms;</pre>
+<p>In Python:</p>
+<pre>from datetime import datetime, timedelta
+t = datetime(1899, 12, 30) + timedelta(days=time_ms / 1e6)</pre>
+<h2>Why the result is still awkward in Excel</h2>
+<p>The table has one row per tag per moment, so twenty tags logged every minute make 28,800 rows a day. To compare tags you need one row per moment and one column per tag. The rows of one logging cycle are also a few milliseconds apart, so they have to be grouped first. The tool does both.</p>
+<h2>Several files: Log0.rdb, Log1.rdb</h2>
+<p>A segmented log is stored as several numbered files in one folder. Together they are one log, and the tool joins them.</p>
+<h2>Which panels this applies to</h2>
+<p>This was checked on files from a TP1500 Comfort. Unified Comfort panels use a different format.</p>
+<p>Next: <a href="download-comfort-panel-logs.html">get the logs off the panel without removing the SD card</a>.</p>
+</main>
+<footer>Created by <a href="https://github.com/2130tomer">2130tomer</a>. An independent project, not affiliated with or endorsed by Siemens. SIMATIC, WinCC and TIA Portal are trademarks of Siemens AG.</footer>
+</body>
+</html>

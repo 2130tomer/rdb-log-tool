@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RDB Log Tool: WinCC panel logs in Excel and trends</title>
-<meta name="description" content="Free Windows tool that converts the .rdb logs of WinCC Comfort and Advanced panels to Excel files and interactive trends, from the SD card or over the network.">
+<title>Siemens WinCC .rdb to CSV converter and log viewer | RDB Log Tool</title>
+<meta name="description" content="Free Windows tool that converts Siemens WinCC .rdb data logs from Comfort and Advanced HMI panels to CSV for Excel and interactive trends, from the SD card or over the network.">
+<link rel="canonical" href="https://2130tomer.github.io/rdb-log-tool/">
+<link rel="alternate" hreflang="en" href="https://2130tomer.github.io/rdb-log-tool/">
+<link rel="alternate" hreflang="he" href="https://2130tomer.github.io/rdb-log-tool/he.html">
 <meta property="og:title" content="RDB Log Tool">
 <meta property="og:description" content="WinCC panel logs in Excel and interactive trends.">
 <meta property="og:image" content="https://2130tomer.github.io/rdb-log-tool/img/trends.png">
 <link rel="icon" href="img/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RDB Log Tool", "description": "Free Windows tool that converts Siemens WinCC .rdb data logs from Comfort and Advanced HMI panels to CSV for Excel and interactive trends, from the SD card or over the network.", "url": "https://2130tomer.github.io/rdb-log-tool/", "downloadUrl": "https://github.com/2130tomer/rdb-log-tool/releases/latest/download/RDB_Log_Tool.exe", "softwareVersion": "2.4", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "license": "https://opensource.org/license/mit", "image": "https://2130tomer.github.io/rdb-log-tool/img/trends.png", "author": {"@type": "Person", "name": "2130tomer", "url": "https://github.com/2130tomer"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <style>
 :root{--ink:#16211c;--muted:#54625b;--green:#0f6b46;--deep:#0b3d2a;--line:#d5dfd9;--soft:#f1f6f3;--orange:#ff7f0e}
 *{box-sizing:border-box}
@@ -55,10 +59,10 @@ footer p{max-width:80ch}
 </head>
 <body>
 <header>
-  <div class="w top"><img src="img/icon.png" alt=""><b>RDB Log Tool</b><a href="help.html">Help</a><a href="https://github.com/2130tomer/rdb-log-tool">GitHub</a></div>
+  <div class="w top"><img src="img/icon.png" alt=""><b>RDB Log Tool</b><a href="he.html" lang="he" hreflang="he">עברית</a><a href="help.html">Help</a><a href="https://github.com/2130tomer/rdb-log-tool">GitHub</a></div>
   <div class="w">
-    <h1>Your WinCC panel logs, in Excel and in trends</h1>
-    <p class="lead">Comfort and Advanced panels write their logs to .rdb files that Excel cannot open. This free Windows tool reads them from the SD card, or downloads them from the panel over the network.</p>
+    <h1>Convert Siemens WinCC .rdb logs to CSV and trends</h1>
+    <p class="lead">Comfort and Advanced HMI panels write their data logs to .rdb files that Excel cannot open. This free Windows tool reads them from the SD card, or downloads them from the panel over the network.</p>
     <a class="btn" href="https://github.com/2130tomer/rdb-log-tool/releases/latest/download/RDB_Log_Tool.exe">Download for Windows</a>
     <p class="fine">One 14 MB file, nothing to install. 64-bit Windows 10 or 11. MIT license.</p>
     <img class="shot" src="img/trends.png" width="1280" height="760" alt="Trend page with two temperatures, a motor speed and a power reading over two days">
@@ -77,7 +81,7 @@ footer p{max-width:80ch}
 </section>
 <section class="w two">
   <div>
-    <h2>Fetch the logs without taking out the card</h2>
+    <h2>Download logs from the WinCC panel, without taking out the card</h2>
     <p>The tool logs in to the panel's own web server, copies the logs, checks every copy and converts it.</p>
     <p>Need only last weekend? Choose the dates. When a log is split into segments, only the ones that hold those days are downloaded.</p>
     <p>It is strictly read-only. Nothing on the panel is deleted, uploaded or changed.</p>
@@ -116,6 +120,13 @@ footer p{max-width:80ch}
   </div>
   <p style="margin-top:20px">The <a href="help.html">illustrated help</a> walks through every step, in English and Hebrew.</p>
 </div></div>
+<section class="w">
+  <h2>Guides</h2>
+  <dl>
+    <div><dt><a href="open-siemens-rdb-file.html">How to open a Siemens .rdb data log file</a></dt><dd>What is inside the file, and how to turn its time stamps into dates.</dd></div>
+    <div><dt><a href="download-comfort-panel-logs.html">Download logs from a Comfort Panel over the network</a></dt><dd>Through the panel's own web server, without removing the SD card.</dd></div>
+  </dl>
+</section>
 <section class="w">
   <h2>Before you download</h2>
   <dl>
